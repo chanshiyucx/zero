@@ -1,20 +1,18 @@
 import {
-  allCrafts,
   allJournals,
   allMusings,
-  type Craft,
   type Journal,
   type Musing,
 } from 'content-collections'
 
-export type Content = Journal | Craft | Musing
+export type Content = Journal | Musing
 
 export type ContentGroup = {
   year: number
   list: Content[]
 }
 
-const content: Content[] = [...allJournals, ...allCrafts, ...allMusings]
+const content: Content[] = [...allJournals, ...allMusings]
 
 const sortByDate = <T extends { date: string }>(items: readonly T[]): T[] =>
   [...items].sort(
@@ -37,8 +35,6 @@ export const groupByYear = (items: Content[]): ContentGroup[] => {
     }))
     .sort((a, b) => b.year - a.year)
 }
-
-export const sortedCrafts: Craft[] = sortByDate(allCrafts)
 
 export const sortedJournals: Journal[] = sortByDate(allJournals)
 

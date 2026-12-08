@@ -66,10 +66,6 @@ const getCollection = <T extends string>({
 
 const content = [
   getCollection({
-    name: 'craft',
-    directory: 'public/blog/craft',
-  }),
-  getCollection({
     name: 'journal',
     directory: 'public/blog/journal',
   }),

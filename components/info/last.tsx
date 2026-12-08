@@ -1,7 +1,6 @@
 import type { Icon } from '@phosphor-icons/react'
 import {
   BriefcaseIcon,
-  FeatherIcon,
   FlowerTulipIcon,
   GhostIcon,
   InstagramLogoIcon,
@@ -16,7 +15,6 @@ import { TransitionLink } from '@/components/transition-link'
 import { getGithubRepositories } from '@/lib/api/github'
 import { getLatestGalleryPhotos, photoGalleryUrl } from '@/lib/api/photo'
 import {
-  sortedCrafts,
   sortedJournals,
   sortedMusings,
   type Content,
@@ -93,14 +91,6 @@ function Journal() {
       list={lastJournals}
       icon={FlowerTulipIcon}
     />
-  )
-}
-
-function Craft() {
-  const lastCrafts = sortedCrafts.slice(0, 5)
-
-  return (
-    <List title="Craft" href="/craft" list={lastCrafts} icon={FeatherIcon} />
   )
 }
 
@@ -203,7 +193,6 @@ export function Last() {
       <Album />
       <Musing />
       <Journal />
-      <Craft />
       <Project />
     </div>
   )
