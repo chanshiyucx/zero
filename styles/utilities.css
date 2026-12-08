@@ -111,10 +111,6 @@
   }
 }
 
-@utility photo-view-mask {
-  @apply bg-surface!;
-}
-
 @utility photo-gallery {
   @apply grid grid-cols-3 gap-3 max-md:grid-cols-2;
 
@@ -129,25 +125,6 @@
 
   figure {
     @apply m-0;
-  }
-}
-
-@utility photo-caption {
-  figcaption {
-    @apply absolute bottom-0 z-10 w-full rounded-b-md;
-
-    div {
-      @apply from-text/40 translate-y-1 bg-linear-to-t to-transparent py-1.5 text-base opacity-0 duration-300;
-      color-scheme: light;
-    }
-
-    svg {
-      @apply fill-base;
-    }
-
-    span {
-      @apply text-shadow-lg;
-    }
   }
 }
 
@@ -242,7 +219,9 @@
     @apply float-none m-0 w-auto [shape-outside:none];
 
     @variant md {
-      @apply float-right ml-3 w-[calc((100%-1.5rem)/3)] [shape-outside:margin-box];
+      /* Drops by half the line's leading, so the photo's top meets the top
+         of the first line of text rather than its line box */
+      @apply float-right mt-[calc((1lh-1em)/2)] ml-3 w-[calc((100%-1.5rem)/3)] [shape-outside:margin-box];
     }
 
     & + p {

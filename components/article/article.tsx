@@ -109,7 +109,6 @@ export default async function Article({
             className={contentClassName}
             slideStart={1}
             contentCode={article.contentCode}
-            innerPhotoCaption={false}
             after={<Discussion label={article.type} title={article.title} />}
           />
         </div>

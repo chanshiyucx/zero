@@ -1,20 +1,9 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element -- the gallery serves thumbnails already sized for the wall */
-import {
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-  type CSSProperties,
-  type PointerEvent,
-} from 'react'
-import { createPortal } from 'react-dom'
-import type {
-  PhotoWall as PhotoWallData,
-  WallPhoto,
-  WallStamp,
-} from '@/lib/api/photo'
+import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { PhotoLightbox } from '@/components/photo-lightbox'
+import type { PhotoWall as PhotoWallData, WallStamp } from '@/lib/api/photo'
 import { cn } from '@/lib/utils/style'
 import { cardStyle, stampStyle, WALL_SLOTS } from './layout'
 
@@ -49,10 +38,13 @@ export function PhotoWall({
   const [offsets, setOffsets] = useState<Record<number, Offset>>({})
   const [stack, setStack] = useState<number[]>([])
   const [draggingIndex, setDraggingIndex] = useState<number | null>(null)
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const [open, setOpen] = useState<{
+    index: number
+    origin: HTMLImageElement | null
+  } | null>(null)
   const dragRef = useRef<DragSession | null>(null)
   const suppressClickRef = useRef(false)
-  const cardRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const imageRefs = useRef<(HTMLImageElement | null)[]>([])
 
   const handlePointerDown = (
     event: PointerEvent<HTMLButtonElement>,
@@ -115,17 +107,11 @@ export function PhotoWall({
       suppressClickRef.current = false
       return
     }
-    setOpenIndex(index)
-  }
-
-  const closePhoto = () => {
-    if (openIndex === null) return
-    cardRefs.current[openIndex]?.focus({ preventScroll: true })
-    setOpenIndex(null)
+    setOpen({ index, origin: imageRefs.current[index] ?? null })
   }
 
   const hasMoved = Object.keys(offsets).length > 0
-  const openPhoto = openIndex === null ? null : wallPhotos[openIndex]
+  const openPhoto = open ? wallPhotos[open.index] : null
 
   return (
     <div className="photo-wall border-overlay relative h-[430px] overflow-hidden rounded-xl border sm:h-[470px]">
@@ -153,9 +139,6 @@ export function PhotoWall({
         return (
           <button
             key={photo.originalSrc}
-            ref={(element) => {
-              cardRefs.current[index] = element
-            }}
             type="button"
             aria-label={`Open photo: ${photo.caption}`}
             data-dragging={draggingIndex === index ? '' : undefined}
@@ -173,6 +156,9 @@ export function PhotoWall({
           >
             <span className="bg-surface border-overlay block rounded-[3px] border">
               <img
+                ref={(element) => {
+                  imageRefs.current[index] = element
+                }}
                 src={photo.thumbnailSrc}
                 alt=""
                 draggable={false}
@@ -199,11 +185,33 @@ export function PhotoWall({
         </button>
       )}
 
-      {openPhoto && (
-        <Lightbox
+      {openPhoto && open && (
+        <PhotoLightbox
           key={openPhoto.originalSrc}
-          photo={openPhoto}
-          onClose={closePhoto}
+          src={openPhoto.thumbnailSrc}
+          originalSrc={openPhoto.originalSrc}
+          label={openPhoto.caption}
+          ratio={openPhoto.width / openPhoto.height}
+          origin={open.origin}
+          onClose={() => setOpen(null)}
+          actions={
+            <a
+              className="link ml-auto text-sm"
+              href={openPhoto.galleryUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View in gallery
+            </a>
+          }
+          decoration={
+            // Stamped across the corner, half on the photo, like a postcard
+            <Postmark
+              stamp={openPhoto.stamp}
+              style={{ '--size': '80px' } as CSSProperties}
+              className="bg-surface/70 absolute bottom-2 left-5 size-(--size) -rotate-10"
+            />
+          }
         />
       )}
     </div>
@@ -246,92 +254,5 @@ function Postmark({
         </span>
       </div>
     </div>
-  )
-}
-
-/**
- * The photo enlarged in the middle of the screen, the thumbnail standing in
- * until the original arrives; a click on the backdrop or Escape closes it
- */
-function Lightbox({
-  photo,
-  onClose,
-}: {
-  photo: WallPhoto
-  onClose: () => void
-}) {
-  const dialogRef = useRef<HTMLDivElement>(null)
-  const [originalReady, setOriginalReady] = useState(false)
-  const ratio = photo.width / photo.height
-
-  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (event.key === 'Escape') onClose()
-  })
-
-  useEffect(() => {
-    dialogRef.current?.focus({ preventScroll: true })
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
-
-  return createPortal(
-    <div
-      ref={dialogRef}
-      role="dialog"
-      aria-modal="true"
-      aria-label={photo.caption}
-      tabIndex={-1}
-      className="bg-base/80 animate-route-fade-in fixed inset-0 z-100 flex cursor-zoom-out items-center justify-center backdrop-blur-xs outline-none"
-      onClick={onClose}
-    >
-      <figure
-        className="bg-surface border-overlay relative m-0 cursor-default rounded border px-2 pt-2 shadow-2xl"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <span
-          className="relative block"
-          style={{
-            // Fits the original's shape inside the screen, frame and caption included
-            width: `min(calc(92vw - 18px), calc((88dvh - 52px) * ${ratio.toFixed(4)}))`,
-            aspectRatio: `${photo.width} / ${photo.height}`,
-          }}
-        >
-          <img
-            src={photo.thumbnailSrc}
-            alt={photo.title}
-            className="bg-overlay block size-full rounded-[2px] object-cover"
-          />
-          <img
-            src={photo.originalSrc}
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-            onLoad={() => setOriginalReady(true)}
-            className={cn(
-              'absolute inset-0 size-full rounded-[2px] object-cover transition-opacity duration-300',
-              originalReady ? 'opacity-100' : 'opacity-0',
-            )}
-          />
-        </span>
-        <figcaption className="flex h-11 items-center justify-end">
-          <span className="sr-only">{photo.caption}</span>
-          <a
-            className="link text-sm"
-            href={photo.galleryUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            View in gallery
-          </a>
-        </figcaption>
-        {/* Stamped across the corner, half on the photo, like a postcard */}
-        <Postmark
-          stamp={photo.stamp}
-          style={{ '--size': '80px' } as CSSProperties}
-          className="bg-surface/70 absolute bottom-2 left-5 size-(--size) -rotate-10"
-        />
-      </figure>
-    </div>,
-    document.body,
   )
 }

@@ -8,7 +8,6 @@ import { siteConfig } from '@/lib/constants/config'
 import { cn } from '@/lib/utils/style'
 import '@/styles/tailwindcss.css'
 import { ThemeProvider } from 'next-themes'
-import MotionProvider from './provider/motion-provider'
 import RouteViewTransitionProvider from './provider/route-view-transition-provider'
 import VercelProvider from './provider/vercel-provider'
 
@@ -89,14 +88,12 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider defaultTheme="system" enableSystem>
-          <MotionProvider>
-            <RouteViewTransitionProvider>
-              <Blur />
-              <Suspense>{children}</Suspense>
-              <Helper />
-              <Footer />
-            </RouteViewTransitionProvider>
-          </MotionProvider>
+          <RouteViewTransitionProvider>
+            <Blur />
+            <Suspense>{children}</Suspense>
+            <Helper />
+            <Footer />
+          </RouteViewTransitionProvider>
           <VercelProvider />
         </ThemeProvider>
       </body>

@@ -19,7 +19,6 @@ type MDXProps = {
   components?: MDXComponents
   slideStart?: number
   after?: ReactNode
-  innerPhotoCaption?: boolean
 }
 
 export function MDX({
@@ -28,7 +27,6 @@ export function MDX({
   components,
   slideStart = -1,
   after,
-  innerPhotoCaption = true,
 }: MDXProps) {
   const mergedComponents = {
     ...defaultComponents,
@@ -47,7 +45,6 @@ export function MDX({
     <div
       className={cn(
         'prose prose-rosepine prose-strong:font-extrabold prose-strong:text-love prose-img:rounded-md w-full max-w-none min-w-px',
-        innerPhotoCaption && 'photo-caption',
         className,
       )}
       data-lang={'en'}
