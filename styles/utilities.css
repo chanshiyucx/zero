@@ -151,6 +151,90 @@
   }
 }
 
+/* Photo wall on the home page: positions come in as CSS variables from
+   components/photo-wall/layout.ts, the narrow board by default, the wide one
+   from sm up */
+@utility photo-wall {
+  --photo-shadow: light-dark(hsl(248deg 19% 40%), hsl(0deg 0% 0%));
+  background-color: var(--color-surface);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--color-muted) 40%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-position: 11px 11px;
+  background-size: 22px 22px;
+}
+
+@utility photo-wall-card {
+  --tilt: var(--narrow-rotate);
+  left: var(--narrow-left);
+  top: var(--narrow-top);
+  width: var(--narrow-width);
+  rotate: var(--tilt);
+  transition:
+    translate 450ms var(--motion-ease),
+    rotate 450ms var(--motion-ease),
+    scale 450ms var(--motion-ease);
+
+  @variant sm {
+    --tilt: var(--wide-rotate);
+    left: var(--wide-left);
+    top: var(--wide-top);
+    width: var(--wide-width);
+  }
+
+  &[data-dragging] {
+    rotate: calc(var(--tilt) * 0.3);
+    scale: 1.05;
+    transition: none;
+  }
+
+  @variant motion-reduce {
+    transition: none;
+  }
+
+  > span {
+    padding: var(--narrow-padding);
+    box-shadow:
+      0 1px 2px color-mix(in oklab, var(--photo-shadow) 8%, transparent),
+      0 10px 22px -12px
+        color-mix(in oklab, var(--photo-shadow) 35%, transparent);
+    transition:
+      translate 350ms var(--motion-ease),
+      box-shadow 350ms var(--motion-ease);
+
+    @variant sm {
+      padding: var(--wide-padding);
+    }
+  }
+
+  &:hover > span {
+    translate: 0 -4px;
+  }
+
+  &[data-dragging] > span {
+    box-shadow: 0 22px 44px -14px
+      color-mix(in oklab, var(--photo-shadow) 45%, transparent);
+  }
+}
+
+@utility photo-wall-stamp {
+  --size: var(--narrow-size);
+  left: var(--narrow-left);
+  top: var(--narrow-top);
+  width: var(--size);
+  height: var(--size);
+  rotate: var(--narrow-rotate);
+
+  @variant sm {
+    --size: var(--wide-size);
+    left: var(--wide-left);
+    top: var(--wide-top);
+    rotate: var(--wide-rotate);
+  }
+}
+
 @utility musing {
   @apply flow-root;
 

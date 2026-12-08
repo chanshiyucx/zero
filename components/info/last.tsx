@@ -7,9 +7,9 @@ import {
 import { DateTime } from '@/components/datetime'
 import { ArticleTitleTransitionLink } from '@/components/list/article-title-transition-link'
 import { MDX } from '@/components/mdx'
-import { PhotoView } from '@/components/photo-view'
+import { PhotoWall } from '@/components/photo-wall'
 import { TransitionLink } from '@/components/transition-link'
-import { getLatestGalleryPhotos, photoGalleryUrl } from '@/lib/api/photo'
+import { getPhotoWall } from '@/lib/api/photo'
 import {
   sortedJournals,
   sortedMusings,
@@ -20,6 +20,7 @@ type HeaderProps = {
   title: string
   href: string
   icon: Icon
+  /** Opens in a new tab, for links that leave the site */
   newTab?: boolean
 }
 
@@ -90,49 +91,19 @@ function Journal() {
   )
 }
 
-async function Album() {
-  const photos = await getLatestGalleryPhotos()
+async function Gallery() {
+  const { photos, stamps, galleryUrl } = await getPhotoWall()
   if (photos.length === 0) return null
-  const cover = photos[0]!
 
   return (
     <section className="space-y-3">
       <Header
-        title="Album"
-        href={photoGalleryUrl}
+        title="Gallery"
+        href={galleryUrl}
         icon={InstagramLogoIcon}
         newTab={true}
       />
-      <article className="border-overlay border-b pb-12 last:border-b-0 last:pb-0">
-        <header className="mb-3 flex flex-row items-center justify-between">
-          <h2 className="text-text truncate max-sm:whitespace-normal">
-            {cover.location}
-          </h2>
-          <DateTime
-            dateString={cover.takenAt}
-            className="text-subtle shrink-0 text-sm"
-          />
-        </header>
-        <div className="photo-gallery prose prose-img:rounded-md">
-          {photos.map((photo, index) => (
-            <div
-              key={photo.originalSrc}
-              className={
-                index === photos.length - 1 ? 'max-md:hidden' : undefined
-              }
-            >
-              <PhotoView
-                src={photo.thumbnailSrc}
-                originalsrc={photo.originalSrc}
-                alt={photo.title}
-                width={photo.width}
-                height={photo.height}
-                showCaption={false}
-              />
-            </div>
-          ))}
-        </div>
-      </article>
+      <PhotoWall photos={photos} stamps={stamps} />
     </section>
   )
 }
@@ -163,9 +134,9 @@ function Musing() {
 export function Last() {
   return (
     <div data-slide-auto data-slide-start="3" className="space-y-12">
-      <Album />
       <Musing />
       <Journal />
+      <Gallery />
     </div>
   )
 }
