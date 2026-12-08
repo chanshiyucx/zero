@@ -1,18 +1,14 @@
 import type { Icon } from '@phosphor-icons/react'
 import {
-  BriefcaseIcon,
   FlowerTulipIcon,
   GhostIcon,
   InstagramLogoIcon,
 } from '@phosphor-icons/react/dist/ssr'
-import { Card } from '@/components/card'
 import { DateTime } from '@/components/datetime'
-import { Github } from '@/components/github'
 import { ArticleTitleTransitionLink } from '@/components/list/article-title-transition-link'
 import { MDX } from '@/components/mdx'
 import { PhotoView } from '@/components/photo-view'
 import { TransitionLink } from '@/components/transition-link'
-import { getGithubRepositories } from '@/lib/api/github'
 import { getLatestGalleryPhotos, photoGalleryUrl } from '@/lib/api/photo'
 import {
   sortedJournals,
@@ -164,36 +160,12 @@ function Musing() {
   )
 }
 
-async function Project() {
-  const repositories = await getGithubRepositories()
-  const lastRepositories = repositories.slice(0, 3)
-
-  return (
-    <section className="space-y-3">
-      <Header title="Project" href="/project" icon={BriefcaseIcon} />
-      <ul className="grid grid-cols-3 gap-3 max-md:grid-cols-2 max-sm:grid-cols-1">
-        {lastRepositories.map((repo) => (
-          <li key={repo.name}>
-            <Card active={true}>
-              <Github
-                repo={repo}
-                className="bg-surface hover:bg-overlay transition"
-              />
-            </Card>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
 export function Last() {
   return (
     <div data-slide-auto data-slide-start="3" className="space-y-12">
       <Album />
       <Musing />
       <Journal />
-      <Project />
     </div>
   )
 }

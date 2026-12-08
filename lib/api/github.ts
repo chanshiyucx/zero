@@ -2,44 +2,6 @@ import { cacheLife, cacheTag, revalidateTag } from 'next/cache'
 import { env } from '@/env'
 import { APIError, fetchData } from './fetch'
 
-const CACHE_TAGS = {
-  githubRepos: 'github-repos',
-} as const
-
-const CACHE_LIFES = {
-  minutes: 'minutes',
-  hours: 'hours',
-  days: 'days',
-  weeks: 'weeks',
-  max: 'max',
-} as const
-
-type User = {
-  followers: number
-  public_repos: number
-}
-
-export type Repository = {
-  name: string
-  full_name: string
-  html_url: string
-  description: string
-  created_at: string
-  updated_at: string
-  homepage: string
-  size: number
-  stargazers_count: number
-  language: string
-  forks_count: number
-  license: {
-    key: string
-    name: string
-    spdx_id: string
-    url: string
-  }
-  topics: string[]
-}
-
 export type Discussion = {
   number: number
   id: string
@@ -228,48 +190,9 @@ const SEARCH_DISCUSSION_QUERY = `
   }
 `
 
-async function getGithubUserData() {
-  return fetchData<User>(`${GITHUB_API}/users/${USERNAME}`, {
-    headers,
-  })
-}
-
-export async function getGithubRepositories() {
-  'use cache'
-  cacheLife(CACHE_LIFES.hours)
-  cacheTag(CACHE_TAGS.githubRepos)
-
-  try {
-    const perPage = 100
-    const minStars = 10
-    const { public_repos } = await getGithubUserData()
-    const pages = Math.ceil(public_repos / perPage)
-
-    const repositories = await Promise.all(
-      Array.from({ length: pages }, (_, i) =>
-        fetchData<Repository[]>(
-          `${GITHUB_API}/users/${USERNAME}/repos?per_page=${perPage}&page=${i + 1}`,
-          { headers },
-        ),
-      ),
-    ).then((results) => results.flat())
-
-    return repositories
-      .filter((repo) => repo.stargazers_count > minStars)
-      .sort((a, b) => b.stargazers_count - a.stargazers_count)
-  } catch (error) {
-    if (error instanceof APIError) {
-      throw error
-    }
-    throw new Error(
-      `Failed to fetch GitHub repositories: ${(error as Error).message}`,
-    )
-  }
-}
-
 export async function getDiscussion(title: string, label: string) {
   'use cache'
-  cacheLife(CACHE_LIFES.minutes)
+  cacheLife('minutes')
   cacheTag(getDiscussionTag(title, label))
 
   assertDiscussionLabel(label)
