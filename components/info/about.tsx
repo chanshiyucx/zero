@@ -34,8 +34,7 @@ export function About() {
 
       <p>
         <i>Seize the day, gather ye rosebuds while ye may. </i> Dreaming deeply,
-        coding endlessly, stumbling over German, chasing light through
-        photography.
+        coding endlessly, chasing light through photography.
       </p>
     </div>
   )
