@@ -3,18 +3,10 @@ import { useState } from 'react'
 export function useLocalStorage<T>(
   key: string,
   initialValue: T,
-  expire?: number,
 ): readonly [T, (value: T | ((prev: T) => T)) => void] {
-  const expireKey = `${key}-expire`
-
   const readValue = (): T => {
     try {
       if (typeof window === 'undefined') {
-        return initialValue
-      }
-
-      const expireDate = window.localStorage.getItem(expireKey)
-      if (expireDate && Date.now() > Number(expireDate)) {
         return initialValue
       }
 
@@ -33,10 +25,6 @@ export function useLocalStorage<T>(
       setStoredValue((prev) => {
         const newValue = value instanceof Function ? value(prev) : value
         window.localStorage.setItem(key, JSON.stringify(newValue))
-        if (expire) {
-          const expireDate = String(Date.now() + expire)
-          window.localStorage.setItem(expireKey, expireDate)
-        }
         return newValue
       })
     } catch (error) {

@@ -35,12 +35,10 @@ function ContentItem({
         ) : (
           <h2 className="text-lg font-bold">{content.title}</h2>
         )}
-        <div className="flex gap-3">
-          <DateTime
-            dateString={content.date}
-            className="text-subtle shrink-0 text-sm"
-          />
-        </div>
+        <DateTime
+          dateString={content.date}
+          className="text-subtle shrink-0 text-sm"
+        />
       </header>
       <MDX className={contentClassName} contentCode={content.contentCode} />
     </article>

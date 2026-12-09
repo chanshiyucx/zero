@@ -1,12 +1,12 @@
-type DateTimeProps = {
-  dateString: string
-  dateFormat?: string
-  className?: string
-}
-
-const formatOptions: Record<string, Intl.DateTimeFormatOptions> = {
+const formatOptions = {
   'MMM DD, YYYY': { month: 'short', day: '2-digit', year: 'numeric' },
   'MMM DD': { month: 'short', day: '2-digit' },
+} satisfies Record<string, Intl.DateTimeFormatOptions>
+
+type DateTimeProps = {
+  dateString: string
+  dateFormat?: keyof typeof formatOptions
+  className?: string
 }
 
 export function DateTime({
@@ -19,8 +19,10 @@ export function DateTime({
   const date = new Date(dateString)
   if (isNaN(date.getTime())) return null
 
-  const options = formatOptions[dateFormat]
-  const formattedDate = new Intl.DateTimeFormat('en-US', options).format(date)
+  const formattedDate = new Intl.DateTimeFormat(
+    'en-US',
+    formatOptions[dateFormat],
+  ).format(date)
 
   return (
     <time dateTime={dateString} className={className}>

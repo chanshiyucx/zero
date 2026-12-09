@@ -30,6 +30,16 @@ const UpdateSchema = z.object({
   body: LikeBodySchema,
 })
 
+const toErrorResponse = (error: unknown) => {
+  if (error instanceof z.ZodError) {
+    return NextResponse.json({ error: error.issues }, { status: 400 })
+  }
+  if (error instanceof APIError) {
+    return NextResponse.json({ error: error.message }, { status: error.status })
+  }
+  return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
+}
+
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams
@@ -42,19 +52,7 @@ export async function GET(request: NextRequest) {
     const discussion = await getDiscussion(title, label)
     return NextResponse.json(discussion)
   } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: error.issues }, { status: 400 })
-    }
-    if (error instanceof APIError) {
-      return NextResponse.json(
-        { error: error.message },
-        { status: error.status },
-      )
-    }
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 },
-    )
+    return toErrorResponse(error)
   }
 }
 
@@ -66,19 +64,7 @@ export async function POST(request: NextRequest) {
     const discussion = await createDiscussion(title, label, body)
     return NextResponse.json(discussion)
   } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: error.issues }, { status: 400 })
-    }
-    if (error instanceof APIError) {
-      return NextResponse.json(
-        { error: error.message },
-        { status: error.status },
-      )
-    }
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 },
-    )
+    return toErrorResponse(error)
   }
 }
 
@@ -90,18 +76,6 @@ export async function PUT(request: NextRequest) {
     const discussion = await updateDiscussion(discussionId, title, label, body)
     return NextResponse.json(discussion)
   } catch (error) {
-    if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: error.issues }, { status: 400 })
-    }
-    if (error instanceof APIError) {
-      return NextResponse.json(
-        { error: error.message },
-        { status: error.status },
-      )
-    }
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 },
-    )
+    return toErrorResponse(error)
   }
 }

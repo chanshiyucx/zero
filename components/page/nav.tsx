@@ -14,29 +14,22 @@ export function Nav({ sharedTitle }: NavProps) {
   const segments = pathname.split('/').filter(Boolean)
   if (segments.length === 0) return null
 
-  const parentHref =
-    segments.length === 1 ? '/' : `/${segments.slice(0, -1).join('/')}`
-
-  let parentName = ''
-  if (parentHref === '/') {
-    parentName = 'Index'
-  } else {
-    const parentKey = parentHref.split('/').pop()!
-    parentName = parentKey.charAt(0).toUpperCase() + parentKey.slice(1)
-  }
-  if (!parentName) return null
-
-  const backPath = { name: parentName, href: parentHref }
+  const parentSegments = segments.slice(0, -1)
+  const parentHref = `/${parentSegments.join('/')}`
+  const parentKey = parentSegments.at(-1)
+  const parentName = parentKey
+    ? parentKey.charAt(0).toUpperCase() + parentKey.slice(1)
+    : 'Index'
 
   return (
     <TransitionLink
-      href={backPath.href}
+      href={parentHref}
       sharedTitle={sharedTitle}
       isReturn
       className="sticky top-25 m-0 flex h-0 w-auto -translate-x-36 items-center gap-1 italic max-lg:relative max-lg:top-0 max-lg:mb-8 max-lg:h-auto max-lg:translate-x-0"
     >
       <CornerUpLeftRegular size={18} />
-      <span className="text-lg font-bold">{backPath.name}</span>
+      <span className="text-lg font-bold">{parentName}</span>
     </TransitionLink>
   )
 }

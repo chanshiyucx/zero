@@ -5,7 +5,7 @@ import { transitionViewIfSupported } from '@/lib/utils/dom'
 export const Theme = {
   Light: 'light',
   Dark: 'dark',
-}
+} as const
 
 export function useThemeTransition() {
   const { setTheme, theme, resolvedTheme } = useTheme()

@@ -1,8 +1,5 @@
 'use client'
 
-import { HeartFilled } from '@mingcute/react/core-filled/heart'
-import { Chat3Regular } from '@mingcute/react/core-regular/chat-3'
-import { HeartRegular } from '@mingcute/react/core-regular/heart'
 import { RightRegular } from '@mingcute/react/core-regular/right'
 import { useRef } from 'react'
 import useSWR from 'swr'
@@ -15,7 +12,6 @@ import { cn } from '@/lib/utils/style'
 type DiscussionProps = {
   label: string
   title: string
-  simple?: boolean
 }
 
 const LocalDiscussionKey = 'discussion'
@@ -41,7 +37,7 @@ const extractLikeCount = (body?: string): number => {
   return count ? parseInt(count, 10) : 0
 }
 
-export function Discussion({ label, title, simple }: DiscussionProps) {
+export function Discussion({ label, title }: DiscussionProps) {
   const actionLockRef = useRef(false)
   const hydrated = useIsMounted()
   const [delay, reset] = useLoading(1000)
@@ -165,37 +161,6 @@ export function Discussion({ label, title, simple }: DiscussionProps) {
     if (updatedDiscussion) {
       setLocalData((prev) => ({ ...prev, [localDiscussionKey]: 1 }))
     }
-  }
-
-  if (simple) {
-    return (
-      <div className="text-muted flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => void handleLike()}
-          className={cn(
-            'flex w-10 appearance-none items-center justify-start',
-            !isLiked && 'cursor-pointer',
-          )}
-        >
-          {isLiked ? (
-            <HeartFilled size={16} color="var(--color-rose)" />
-          ) : (
-            <HeartRegular size={16} />
-          )}
-          <span className="text-sm">({like})</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => void handleDiscuss()}
-          className="flex w-10 cursor-pointer appearance-none items-center justify-start"
-        >
-          <Chat3Regular size={16} />
-          <span className="text-sm">({comments})</span>
-        </button>
-      </div>
-    )
   }
 
   return (

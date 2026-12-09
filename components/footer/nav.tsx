@@ -11,7 +11,6 @@ type SocialLink = {
   href: string
   icon: ComponentType<IconProps>
   label: string
-  internal?: boolean
 }
 
 const socialLinks: SocialLink[] = [
@@ -38,23 +37,18 @@ export function Nav() {
     <div className="flex gap-3">
       <ThemeSwitcher />
 
-      {socialLinks.map(({ href, icon: Icon, label, internal = false }) => {
-        const externalProps = internal
-          ? {}
-          : ({ target: '_blank', rel: 'noopener noreferrer' } as const)
-
-        return (
-          <a
-            key={label}
-            href={href}
-            aria-label={label}
-            className="hover:text-subtle text-muted transition-colors duration-300"
-            {...externalProps}
-          >
-            <Icon size={18} />
-          </a>
-        )
-      })}
+      {socialLinks.map(({ href, icon: Icon, label }) => (
+        <a
+          key={label}
+          href={href}
+          aria-label={label}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-subtle text-muted transition-colors duration-300"
+        >
+          <Icon size={18} />
+        </a>
+      ))}
     </div>
   )
 }

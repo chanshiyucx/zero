@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { prefersReducedMotion } from '@/lib/utils/dom'
 import { formatFileSize } from '@/lib/utils/helper'
 import { cn } from '@/lib/utils/style'
 import { useOriginalImage } from './original-image'
@@ -38,9 +39,6 @@ const CLOSE_MS = 300
 const EASE = 'cubic-bezier(0.2, 0, 0, 1)'
 /** Frame padding and border around the photo, in px */
 const FRAME_CHROME = 18
-
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Sums the `rotate` of an element and its near ancestors, as a tilted card has */
 const readRotation = (element: HTMLElement) => {

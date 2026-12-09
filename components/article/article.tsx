@@ -7,37 +7,25 @@ import { MDX } from '@/components/mdx'
 import { PageLayout } from '@/components/page'
 import { Toc } from '@/components/toc'
 import { siteConfig } from '@/lib/constants/config'
-import { findContentBySlug } from '@/lib/utils/content'
+import { findContentBySlugParam } from '@/lib/utils/content'
 
 type ArticleProps = {
   params: Promise<{ slug: string }>
   contentClassName?: string
 }
 
-const calculateMediumReadingTime = (content: string): string => {
-  if (!content || content.trim() === '') {
-    return '1 min read'
-  }
+const WORDS_PER_MINUTE = 200
 
-  const wordsPerMinute = 200
-  const wordMatches = content.match(/\S+/g)
-  const wordCount = wordMatches ? wordMatches.length : 0
-
-  const textReadTime = wordCount / wordsPerMinute
-  const totalReadTimeInMinutes = textReadTime
-
-  const roundedMinutes = Math.ceil(totalReadTimeInMinutes)
-  const finalMinutes = Math.max(1, roundedMinutes)
-
-  return `${finalMinutes} min read`
+const getReadingTime = (content: string): string => {
+  const wordCount = content.match(/\S+/g)?.length ?? 0
+  return `${Math.max(1, Math.ceil(wordCount / WORDS_PER_MINUTE))} min read`
 }
 
 export async function generateMetadata({
   params,
 }: ArticleProps): Promise<Metadata> {
   const { slug } = await params
-  const decodedSlug = decodeURIComponent(slug)
-  const article = findContentBySlug(decodedSlug)
+  const article = findContentBySlugParam(slug)
   if (!article) return {}
   const publisher = `${siteConfig.author.name} ${siteConfig.author.link}`
 
@@ -76,9 +64,7 @@ export default async function Article({
   params,
   contentClassName,
 }: ArticleProps) {
-  const { slug } = await params
-  const decodedSlug = decodeURIComponent(slug)
-  const article = findContentBySlug(decodedSlug)
+  const article = findContentBySlugParam((await params).slug)
 
   if (!article) {
     return notFound()
@@ -100,7 +86,7 @@ export default async function Article({
           >
             <DateTime dateString={article.date} />
             <DotRegular size={24} />
-            <span>{calculateMediumReadingTime(article.content)}</span>
+            <span>{getReadingTime(article.content)}</span>
           </div>
         </header>
         <div className="flex flex-row-reverse">

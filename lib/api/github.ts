@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag, revalidateTag } from 'next/cache'
 import { env } from '@/env'
-import { APIError, fetchData } from './fetch'
+import { fetchData } from './fetch'
 
 export type Discussion = {
   number: number
@@ -71,19 +71,8 @@ const headers = new Headers({
   Accept: 'application/vnd.github.v4+json',
 })
 
-const getDiscussionTag = (title: string, label: string) =>
+const getDiscussionTag = (title: string, label: DiscussionLabel) =>
   `github-discussion:${encodeURIComponent(label)}:${encodeURIComponent(title)}`
-
-const isDiscussionLabel = (label: string): label is DiscussionLabel =>
-  Object.hasOwn(DISCUSSION_LABEL_IDS, label)
-
-const assertDiscussionLabel = (label: string): DiscussionLabel => {
-  if (!isDiscussionLabel(label)) {
-    throw new APIError(400, 'Invalid discussion label')
-  }
-
-  return label
-}
 
 const normalizeDiscussion = (
   discussion: DiscussionCore & Partial<Pick<Discussion, 'comments' | 'labels'>>,
@@ -190,12 +179,10 @@ const SEARCH_DISCUSSION_QUERY = `
   }
 `
 
-export async function getDiscussion(title: string, label: string) {
+export async function getDiscussion(title: string, label: DiscussionLabel) {
   'use cache'
   cacheLife('minutes')
   cacheTag(getDiscussionTag(title, label))
-
-  assertDiscussionLabel(label)
 
   const searchTitle = title.replaceAll('"', '\\"')
   const query = `repo:${USERNAME}/${DISCUSSION_REPO} in:title "${searchTitle}"`
@@ -212,87 +199,64 @@ export async function getDiscussion(title: string, label: string) {
 
   if (!discussion) return null
 
+  const { comments, labels, ...rest } = discussion
   return normalizeDiscussion({
-    id: discussion.id,
-    number: discussion.number,
-    title: discussion.title,
-    url: discussion.url,
-    comments: discussion.comments.totalCount,
-    body: discussion.body,
-    labels: discussion.labels.nodes,
+    ...rest,
+    comments: comments.totalCount,
+    labels: labels.nodes,
   })
 }
 
 export async function createDiscussion(
   title: string,
-  label: string,
+  label: DiscussionLabel,
   body: string,
 ): Promise<Discussion> {
-  try {
-    const discussionLabel = assertDiscussionLabel(label)
-    const existingDiscussion = await getDiscussion(title, discussionLabel)
-    if (existingDiscussion) {
-      return existingDiscussion
-    }
-
-    const result = await fetchGithubGraphQL<CreateDiscussionResult>(
-      CREATE_DISCUSSION_MUTATION,
-      {
-        repositoryId: DISCUSSION_REPO_ID,
-        title,
-        body,
-        categoryId: DISCUSSION_CATEGORY_ID,
-      },
-    )
-
-    const discussion = normalizeDiscussion(result.createDiscussion.discussion)
-    const labelId = DISCUSSION_LABEL_IDS[discussionLabel]
-
-    await fetchGithubGraphQL(ADD_LABELS_MUTATION, {
-      labelableId: discussion.id,
-      labelIds: [labelId],
-    })
-
-    revalidateTag(getDiscussionTag(title, label), { expire: 0 })
-
-    return discussion
-  } catch (error: unknown) {
-    if (error instanceof APIError) throw error
-    if (error instanceof Error) {
-      throw new Error(`Fetch error: ${error.message}`)
-    }
-    throw new Error('Failed to create discussion')
+  const existingDiscussion = await getDiscussion(title, label)
+  if (existingDiscussion) {
+    return existingDiscussion
   }
+
+  const result = await fetchGithubGraphQL<CreateDiscussionResult>(
+    CREATE_DISCUSSION_MUTATION,
+    {
+      repositoryId: DISCUSSION_REPO_ID,
+      title,
+      body,
+      categoryId: DISCUSSION_CATEGORY_ID,
+    },
+  )
+
+  const discussion = normalizeDiscussion(result.createDiscussion.discussion)
+
+  await fetchGithubGraphQL(ADD_LABELS_MUTATION, {
+    labelableId: discussion.id,
+    labelIds: [DISCUSSION_LABEL_IDS[label]],
+  })
+
+  revalidateTag(getDiscussionTag(title, label), { expire: 0 })
+
+  return discussion
 }
 
 export async function updateDiscussion(
   discussionId: string,
   title: string,
-  label: string,
+  label: DiscussionLabel,
   body: string,
 ): Promise<Discussion> {
-  try {
-    assertDiscussionLabel(label)
+  const result = await fetchGithubGraphQL<UpdateDiscussionResult>(
+    UPDATE_DISCUSSION_MUTATION,
+    { discussionId, body },
+  )
 
-    const result = await fetchGithubGraphQL<UpdateDiscussionResult>(
-      UPDATE_DISCUSSION_MUTATION,
-      { discussionId, body },
-    )
+  const { comments, ...rest } = result.updateDiscussion.discussion
+  const discussion = normalizeDiscussion({
+    ...rest,
+    comments: comments.totalCount,
+  })
 
-    const { comments, ...rest } = result.updateDiscussion.discussion
-    const discussion = normalizeDiscussion({
-      ...rest,
-      comments: comments.totalCount,
-    })
+  revalidateTag(getDiscussionTag(title, label), { expire: 0 })
 
-    revalidateTag(getDiscussionTag(title, label), { expire: 0 })
-
-    return discussion
-  } catch (error: unknown) {
-    if (error instanceof APIError) throw error
-    if (error instanceof Error) {
-      throw new Error(`Fetch error: ${error.message}`)
-    }
-    throw new Error('Failed to update discussion body')
-  }
+  return discussion
 }

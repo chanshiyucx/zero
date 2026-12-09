@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og'
 import type { NextRequest } from 'next/server'
 import { Signature } from '@/components/icons'
 import { siteConfig } from '@/lib/constants/config'
-import { findContentBySlug } from '@/lib/utils/content'
+import { findContentBySlugParam } from '@/lib/utils/content'
 
 const fontDataPromise = readFile(
   new URL('../../../public/assets/merriweather.ttf', import.meta.url),
@@ -16,8 +16,7 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params
-  const decodedSlug = decodeURIComponent(slug)
-  const content = findContentBySlug(decodedSlug)
+  const content = findContentBySlugParam(slug)
   const title = content?.title ?? siteConfig.metadata.role
 
   const fontData = await fontDataPromise

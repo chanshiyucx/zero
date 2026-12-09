@@ -15,14 +15,10 @@ export async function fetchData<T>(
   options: RequestInit,
 ): Promise<T> {
   try {
-    const controller = new AbortController()
-    const timeoutId = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT)
-
-    options.signal = controller.signal
-
-    const response = await fetch(url, options)
-
-    clearTimeout(timeoutId)
+    const response = await fetch(url, {
+      ...options,
+      signal: AbortSignal.timeout(DEFAULT_TIMEOUT),
+    })
 
     if (!response.ok) {
       throw new APIError(response.status, response.statusText)

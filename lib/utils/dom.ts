@@ -1,4 +1,4 @@
-const prefersReducedMotion = () =>
+export const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type TransitionViewOptions = {

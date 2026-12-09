@@ -42,5 +42,8 @@ export const sortedMusings: Musing[] = sortByDate(allMusings)
 
 export const sortedContent: Content[] = sortByDate(content)
 
-export const findContentBySlug = (slug: string): Content | undefined =>
-  content.find((c) => c.slug === slug)
+/** Looks up content by a slug as it arrives in a route param, still encoded */
+export const findContentBySlugParam = (slug: string): Content | undefined => {
+  const decoded = decodeURIComponent(slug)
+  return content.find((c) => c.slug === decoded)
+}

@@ -13,7 +13,7 @@ const photoManifestSchema = z.object({
   photos: z.array(
     z.object({
       title: z.string().min(1),
-      takenAt: z.string().datetime({ offset: true }),
+      takenAt: z.iso.datetime({ offset: true }),
       original: photoAssetSchema,
       thumbnail: photoAssetSchema,
     }),
@@ -60,20 +60,13 @@ type Trip = {
   photos: ManifestPhoto[]
 }
 
-const MONTHS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-]
+const monthFormatter = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  timeZone: 'UTC',
+})
+
+const formatMonth = (month: number) =>
+  monthFormatter.format(Date.UTC(2000, month - 1))
 
 const photoManifestUrl = new URL(env.PHOTO_MANIFEST_URL)
 const galleryUrl = env.GALLERY_URL
@@ -194,7 +187,7 @@ export async function getPhotoWall(
 
     const photos = pickPhotos(trips, photoCount).map(({ trip, photo }) => ({
       title: photo.title,
-      caption: `${trip.location} · ${MONTHS[trip.month - 1]} ${trip.year}`,
+      caption: `${trip.location} · ${formatMonth(trip.month)} ${trip.year}`,
       stamp: toStamp(trip),
       galleryUrl: getGalleryPhotoUrl(photo.title),
       thumbnailSrc: resolveAssetUrl(photo.thumbnail.url),

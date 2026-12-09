@@ -1,7 +1,7 @@
-import type { ComponentPropsWithoutRef, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils/style'
 
-type TinyButtonProps = ComponentPropsWithoutRef<'button'> & {
+type TinyButtonProps = {
   show: boolean
   children: ReactNode
   onClick: () => void

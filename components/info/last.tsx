@@ -100,7 +100,7 @@ async function Gallery() {
         title="Gallery"
         href={galleryUrl}
         icon={InstagramRegular}
-        newTab={true}
+        newTab
       />
       <PhotoWall photos={photos} stamps={stamps} />
     </section>
