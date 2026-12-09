@@ -1,6 +1,6 @@
 'use client'
 
-import { ListIcon } from '@phosphor-icons/react/dist/ssr'
+import { MenuRegular } from '@mingcute/react/core-regular/menu'
 import { useEffect, useRef } from 'react'
 import type { TocEntry } from '@/lib/mdx/rehype-toc'
 import { clamp } from '@/lib/utils/helper'
@@ -254,7 +254,7 @@ export function Toc({ toc, slideStart }: TocProps) {
         className="scrollbar-hide sticky top-25 max-h-[80vh] w-72 translate-x-6 overflow-auto overscroll-contain motion-safe:scroll-smooth"
       >
         <div className="text-subtle flex items-center gap-3 px-2">
-          <ListIcon weight="bold" aria-hidden />
+          <MenuRegular size="1em" />
           <span ref={progressRef} className="text-sm">
             0%
           </span>

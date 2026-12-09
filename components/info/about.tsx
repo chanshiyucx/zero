@@ -1,4 +1,4 @@
-import { HandWavingIcon } from '@phosphor-icons/react/dist/ssr'
+import { WaveHandRegular } from '@mingcute/react/core-regular/wave-hand'
 import { Logo } from '@/components/logo'
 import { WorldClock } from './world-clock'
 
@@ -16,11 +16,7 @@ export function About() {
           </h2>
 
           <p className="mb-0">
-            <HandWavingIcon
-              weight="duotone"
-              size={18}
-              className="mr-1 inline"
-            />
+            <WaveHandRegular size={18} className="mr-1 inline" />
             <span>Ciao, I&apos;m Shiyu. A curious soul with big dreams.</span>
           </p>
         </div>

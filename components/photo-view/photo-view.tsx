@@ -1,7 +1,8 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element -- article images come from the image host, sized already */
-import { CameraIcon, SlideshowIcon } from '@phosphor-icons/react/dist/ssr'
+import { AlbumRegular } from '@mingcute/react/core-regular/album'
+import { CameraRegular } from '@mingcute/react/core-regular/camera'
 import { useEffect, useRef, useState } from 'react'
 import type { ImageProps } from '@/components/mdx/image'
 import { PhotoLightbox } from '@/components/photo-lightbox'
@@ -34,7 +35,7 @@ export function PhotoView({
   // Article images are always urls; a Blob src is never passed in
   const thumbnail = typeof src === 'string' ? src : undefined
   const hasOriginal = !!originalsrc && originalsrc !== thumbnail
-  const Icon = originalsrc ? CameraIcon : SlideshowIcon
+  const Icon = originalsrc ? CameraRegular : AlbumRegular
 
   useEffect(() => {
     if (imageRef.current?.complete) {
@@ -88,7 +89,7 @@ export function PhotoView({
 
       {showCaption && alt && (
         <figcaption className="text-center text-sm italic">
-          <Icon weight="duotone" className="fill-subtle mr-1 inline" />
+          <Icon size="1em" className="mr-1 inline" />
           <span className="align-text-top">{alt}</span>
         </figcaption>
       )}

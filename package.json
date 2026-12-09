@@ -34,7 +34,7 @@
     ]
   },
   "dependencies": {
-    "@phosphor-icons/react": "^2.1.10",
+    "@mingcute/react": "^3.1.0",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",

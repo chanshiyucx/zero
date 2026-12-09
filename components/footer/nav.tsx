@@ -1,36 +1,35 @@
-import type { Icon } from '@phosphor-icons/react'
-import {
-  GithubLogoIcon,
-  RssSimpleIcon,
-  ScrollIcon,
-  XLogoIcon,
-} from '@phosphor-icons/react/dist/ssr'
+import type { IconProps } from '@mingcute/react'
+import { GithubFilled } from '@mingcute/react/core-filled/github'
+import { PaperFilled } from '@mingcute/react/core-filled/paper'
+import { RSSFilled } from '@mingcute/react/core-filled/rss'
+import { SocialXFilled } from '@mingcute/react/core-filled/social-x'
+import type { ComponentType } from 'react'
 import { siteConfig } from '@/lib/constants/config'
 import { ThemeSwitcher } from './theme-switcher'
 
 type SocialLink = {
   href: string
-  icon: Icon
+  icon: ComponentType<IconProps>
   label: string
   internal?: boolean
 }
 
 const socialLinks: SocialLink[] = [
-  // { href: '/blogroll', icon: ScrollIcon, label: 'Blogroll', internal: true },
-  { href: '/feed', icon: RssSimpleIcon, label: 'RSS Feed' },
+  // { href: '/blogroll', icon: PaperFilled, label: 'Blogroll', internal: true },
+  { href: '/feed', icon: RSSFilled, label: 'RSS Feed' },
   {
     href: siteConfig.links.cv,
-    icon: ScrollIcon,
+    icon: PaperFilled,
     label: 'CV',
   },
   {
     href: siteConfig.links.twitter,
-    icon: XLogoIcon,
+    icon: SocialXFilled,
     label: 'X',
   },
   {
     href: siteConfig.links.github,
-    icon: GithubLogoIcon,
+    icon: GithubFilled,
     label: 'GitHub',
   },
 ]
@@ -46,12 +45,14 @@ export function Nav() {
           : ({ target: '_blank', rel: 'noopener noreferrer' } as const)
 
         return (
-          <a key={label} href={href} aria-label={label} {...externalProps}>
-            <Icon
-              weight="fill"
-              className="hover:text-subtle text-muted transition-colors duration-300"
-              size={18}
-            />
+          <a
+            key={label}
+            href={href}
+            aria-label={label}
+            className="hover:text-subtle text-muted transition-colors duration-300"
+            {...externalProps}
+          >
+            <Icon size={18} />
           </a>
         )
       })}

@@ -1,9 +1,8 @@
-import type { Icon } from '@phosphor-icons/react'
-import {
-  FlowerTulipIcon,
-  GhostIcon,
-  InstagramLogoIcon,
-} from '@phosphor-icons/react/dist/ssr'
+import type { IconProps } from '@mingcute/react'
+import { FlowerRegular } from '@mingcute/react/core-regular/flower'
+import { GhostRegular } from '@mingcute/react/core-regular/ghost'
+import { InstagramRegular } from '@mingcute/react/core-regular/instagram'
+import type { ComponentType } from 'react'
 import { DateTime } from '@/components/datetime'
 import { ArticleTitleTransitionLink } from '@/components/list/article-title-transition-link'
 import { MDX } from '@/components/mdx'
@@ -19,7 +18,7 @@ import {
 type HeaderProps = {
   title: string
   href: string
-  icon: Icon
+  icon: ComponentType<IconProps>
   /** Opens in a new tab, for links that leave the site */
   newTab?: boolean
 }
@@ -28,7 +27,7 @@ function Header({ title, href, icon: Icon, newTab = false }: HeaderProps) {
   return (
     <div className="flex justify-between">
       <div className="flex items-center gap-1">
-        <Icon size="18" weight="bold" />
+        <Icon size={18} />
         <h2 className="font-bold">{title}</h2>
       </div>
       {newTab ? (
@@ -86,7 +85,7 @@ function Journal() {
       title="Journal"
       href="/journal"
       list={lastJournals}
-      icon={FlowerTulipIcon}
+      icon={FlowerRegular}
     />
   )
 }
@@ -100,7 +99,7 @@ async function Gallery() {
       <Header
         title="Gallery"
         href={galleryUrl}
-        icon={InstagramLogoIcon}
+        icon={InstagramRegular}
         newTab={true}
       />
       <PhotoWall photos={photos} stamps={stamps} />
@@ -114,7 +113,7 @@ function Musing() {
 
   return (
     <section className="space-y-3">
-      <Header title="Musing" href="/musing" icon={GhostIcon} />
+      <Header title="Musing" href="/musing" icon={GhostRegular} />
       <article className="border-overlay border-b pb-12 last:border-b-0 last:pb-0">
         <header className="mb-3 flex flex-row items-center justify-between">
           <h2 className="text-text truncate max-sm:whitespace-normal">

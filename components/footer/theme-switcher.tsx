@@ -1,6 +1,7 @@
 'use client'
 
-import { MoonStarsIcon, SunIcon } from '@phosphor-icons/react/dist/ssr'
+import { MoonStarsFilled } from '@mingcute/react/core-filled/moon-stars'
+import { SunFilled } from '@mingcute/react/core-filled/sun'
 import { useIsMounted } from '@/hooks/use-is-mounted'
 import { Theme, useThemeTransition } from '@/hooks/use-theme-transition'
 import { cn } from '@/lib/utils/style'
@@ -8,22 +9,18 @@ import { cn } from '@/lib/utils/style'
 function ThemeButton() {
   const { toggleTheme, resolvedTheme } = useThemeTransition()
   const isLight = resolvedTheme === Theme.Light
-  const Icon = isLight ? SunIcon : MoonStarsIcon
+  const Icon = isLight ? SunFilled : MoonStarsFilled
 
   return (
     <button
       onClick={toggleTheme}
       aria-label="Switch theme"
       className={cn(
-        'cursor-pointer',
+        'hover:text-subtle text-muted cursor-pointer transition-colors duration-300',
         isLight && 'animate-duration-20000 animate-spin',
       )}
     >
-      <Icon
-        weight="fill"
-        className="hover:text-subtle text-muted transition-colors duration-300"
-        size={18}
-      />
+      <Icon size={18} />
     </button>
   )
 }

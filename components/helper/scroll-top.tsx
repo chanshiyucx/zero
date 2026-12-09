@@ -1,6 +1,6 @@
 'use client'
 
-import { CaretDoubleUpIcon } from '@phosphor-icons/react/dist/ssr'
+import { ArrowsUpRegular } from '@mingcute/react/core-regular/arrows-up'
 import { throttle } from 'es-toolkit'
 import { useEffect, useRef, useState } from 'react'
 import { TinyButton } from './tiny-button'
@@ -35,7 +35,7 @@ export function ScrollTop() {
 
   return (
     <TinyButton show={showBackTop} onClick={backToTop} label="Scroll to top">
-      <CaretDoubleUpIcon size={18} weight="duotone" />
+      <ArrowsUpRegular size={18} />
     </TinyButton>
   )
 }

@@ -1,10 +1,9 @@
 'use client'
 
-import {
-  CaretRightIcon,
-  ChatTextIcon,
-  HeartStraightIcon,
-} from '@phosphor-icons/react/dist/ssr'
+import { HeartFilled } from '@mingcute/react/core-filled/heart'
+import { Chat3Regular } from '@mingcute/react/core-regular/chat-3'
+import { HeartRegular } from '@mingcute/react/core-regular/heart'
+import { RightRegular } from '@mingcute/react/core-regular/right'
 import { useRef } from 'react'
 import useSWR from 'swr'
 import { useIsMounted } from '@/hooks/use-is-mounted'
@@ -179,11 +178,11 @@ export function Discussion({ label, title, simple }: DiscussionProps) {
             !isLiked && 'cursor-pointer',
           )}
         >
-          <HeartStraightIcon
-            size={16}
-            weight={isLiked ? 'fill' : 'bold'}
-            className={cn(isLiked ? 'text-rose' : 'text-current')}
-          />
+          {isLiked ? (
+            <HeartFilled size={16} color="var(--color-rose)" />
+          ) : (
+            <HeartRegular size={16} />
+          )}
           <span className="text-sm">({like})</span>
         </button>
 
@@ -192,7 +191,7 @@ export function Discussion({ label, title, simple }: DiscussionProps) {
           onClick={() => void handleDiscuss()}
           className="flex w-10 cursor-pointer appearance-none items-center justify-start"
         >
-          <ChatTextIcon size={16} weight="bold" />
+          <Chat3Regular size={16} />
           <span className="text-sm">({comments})</span>
         </button>
       </div>
@@ -202,7 +201,7 @@ export function Discussion({ label, title, simple }: DiscussionProps) {
   return (
     <div className="space-y-2">
       <div className="text-muted flex items-center gap-1">
-        <CaretRightIcon weight="bold" className="text-sm" />
+        <RightRegular size="1em" className="text-sm" />
         <span className="mr-2">{isLiked ? 'Thanks!' : 'Like this post?'}</span>
         <button
           type="button"
@@ -216,7 +215,7 @@ export function Discussion({ label, title, simple }: DiscussionProps) {
         </button>
       </div>
       <div className="text-muted flex items-center gap-1">
-        <CaretRightIcon weight="bold" className="text-sm" />
+        <RightRegular size="1em" className="text-sm" />
         Comment on
         <button
           type="button"

@@ -1,4 +1,4 @@
-import { DotIcon } from '@phosphor-icons/react/dist/ssr'
+import { DotRegular } from '@mingcute/react/core-regular/dot'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { DateTime } from '@/components/datetime'
@@ -99,7 +99,7 @@ export default async function Article({
             className="text-subtle mt-1 flex items-center text-sm"
           >
             <DateTime dateString={article.date} />
-            <DotIcon size={24} />
+            <DotRegular size={24} />
             <span>{calculateMediumReadingTime(article.content)}</span>
           </div>
         </header>
