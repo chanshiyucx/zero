@@ -224,8 +224,10 @@
       @apply float-right mt-[calc((1lh-1em)/2)] ml-3 w-[calc((100%-1.5rem)/3)] [shape-outside:margin-box];
     }
 
+    /* Stacked on a phone, the text needs room below the caption; beside a
+       floated photo it starts level with it */
     & + p {
-      @apply mt-0;
+      @apply mt-4 md:mt-0;
     }
   }
 }
