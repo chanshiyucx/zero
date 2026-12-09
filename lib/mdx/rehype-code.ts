@@ -15,7 +15,6 @@ const isCodeElement = (node: Element): node is CodeElement =>
 
 export const rehypeCode: Plugin<[], Root> = () => {
   return (tree) => {
-    // code language label support
     visit(tree, { type: 'element', tagName: 'pre' }, (node: Element) => {
       const [codeEl] = node.children as Element[]
       if (!codeEl || !isCodeElement(codeEl)) return
@@ -26,7 +25,6 @@ export const rehypeCode: Plugin<[], Root> = () => {
       node.properties['data-language'] = language
     })
 
-    // replace &nbsp with space
     visit(tree, 'text', (node) => {
       if (typeof node.value === 'string') {
         node.value = node.value.replace(/\u00A0/g, ' ')

@@ -15,7 +15,6 @@ type SocialLink = {
 }
 
 const socialLinks: SocialLink[] = [
-  // { href: '/blogroll', icon: PaperFilled, label: 'Blogroll', internal: true },
   { href: '/feed', icon: RSSFilled, label: 'RSS Feed' },
   {
     href: siteConfig.links.cv,

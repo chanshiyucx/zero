@@ -18,7 +18,6 @@
   --tw-prose-th-borders: var(--color-overlay);
   --tw-prose-td-borders: var(--color-overlay);
 
-  /* invert mode */
   --tw-prose-invert-body: var(--color-text);
   --tw-prose-invert-headings: var(--color-text);
   --tw-prose-invert-lead: var(--color-text);

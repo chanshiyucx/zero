@@ -1,4 +1,4 @@
-const DEFAULT_TIMEOUT = 10000 // 10 seconds
+const DEFAULT_TIMEOUT = 10_000
 
 export class APIError extends Error {
   constructor(

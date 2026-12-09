@@ -58,7 +58,6 @@ export const rehypeImageSize: Plugin<[Options], Root> = (options) => {
   return async (tree) => {
     const imageNodes: Element[] = []
 
-    // Calculate image size
     visit(tree, { type: 'element', tagName: 'img' }, (node: Element) => {
       if (!node.properties || typeof node.properties.src !== 'string') return
       if (/^https?:\/\//.test(node.properties.src)) {
@@ -71,7 +70,6 @@ export const rehypeImageSize: Plugin<[Options], Root> = (options) => {
         node.properties.width = 300
         node.properties.height = 200
       } else {
-        // Wiki image
         const imageSrc = path.join(
           '/blog',
           options.contentType,
@@ -87,7 +85,6 @@ export const rehypeImageSize: Plugin<[Options], Root> = (options) => {
       if (!parent || typeof index !== 'number') return
       const match = /^!\[\[(.+?)\]\]$/.exec(node.value)
       if (!match) return
-      // Only wiki image can be executed here.
       const imageName = match[1]
       if (!imageName) return
       const imageSrc = path.join(
