@@ -1,6 +1,7 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element -- the gallery serves thumbnails already sized for the wall */
+import { CircleArrowOutUpRightRegular } from '@mingcute/react/core-regular/circle-arrow-out-up-right'
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { PhotoLightbox } from '@/components/photo-lightbox'
 import type { PhotoWall as PhotoWallData, WallStamp } from '@/lib/api/photo'
@@ -194,23 +195,25 @@ export function PhotoWall({
           ratio={openPhoto.width / openPhoto.height}
           origin={open.origin}
           onClose={() => setOpen(null)}
-          actions={
-            <a
-              className="link ml-auto text-sm"
-              href={openPhoto.galleryUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              View in gallery
-            </a>
-          }
           decoration={
-            // Stamped across the corner, half on the photo, like a postcard
-            <Postmark
-              stamp={openPhoto.stamp}
-              style={{ '--size': '80px' } as CSSProperties}
-              className="bg-surface/70 absolute bottom-2 left-5 size-(--size) -rotate-10"
-            />
+            <>
+              {/* Stamped on the photo's corner, inside the frame, like a postcard */}
+              <Postmark
+                stamp={openPhoto.stamp}
+                className="bg-surface/70 absolute bottom-4 left-4 size-(--size) -rotate-10 [--size:64px] sm:bottom-5 sm:left-5 sm:[--size:80px]"
+              />
+              {/* Sits over the frame's top right corner, a little in from it */}
+              <a
+                className="photo-gallery-link absolute -top-3 -right-3"
+                href={openPhoto.galleryUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="View in gallery"
+                title="View in gallery"
+              >
+                <CircleArrowOutUpRightRegular size={18} />
+              </a>
+            </>
           }
         />
       )}
@@ -224,7 +227,7 @@ function Postmark({
   className,
 }: {
   stamp: WallStamp
-  style: CSSProperties
+  style?: CSSProperties
   className?: string
 }) {
   // Long names set smaller so they stay inside the ring

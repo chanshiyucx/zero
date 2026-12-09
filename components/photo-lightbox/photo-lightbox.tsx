@@ -29,19 +29,15 @@ type PhotoLightboxProps = {
   /** The element the photo grows out of and shrinks back into */
   origin: HTMLElement | null
   onClose: () => void
-  /** Bottom left of the frame */
-  caption?: ReactNode
-  /** Bottom right of the frame */
-  actions?: ReactNode
-  /** Laid over the frame, like a postmark */
+  /** Laid over the frame, positioned against it, like a postmark or a link */
   decoration?: ReactNode
 }
 
 const MORPH_MS = 400
 const CLOSE_MS = 300
 const EASE = 'cubic-bezier(0.2, 0, 0, 1)'
-/** Frame padding and border, plus the bottom row when there is one, in px */
-const FRAME_CHROME = { bare: 18, footer: 54 }
+/** Frame padding and border around the photo, in px */
+const FRAME_CHROME = 18
 
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -85,8 +81,6 @@ export function PhotoLightbox({
   maxWidth,
   origin,
   onClose,
-  caption,
-  actions,
   decoration,
 }: PhotoLightboxProps) {
   const backdropRef = useRef<HTMLDivElement>(null)
@@ -211,10 +205,11 @@ export function PhotoLightbox({
     if (pathname !== openedOnRef.current) onRouteChange()
   }, [pathname])
 
-  const hasFooter = !!caption || !!actions
   const widthLimits = [
     'calc(92vw - 18px)',
-    `calc((88dvh - ${hasFooter ? FRAME_CHROME.footer : FRAME_CHROME.bare}px) * ${ratio.toFixed(4)})`,
+    // Leaves room on a phone for anything pinned across the frame's edge
+    'calc(100vw - 66px)',
+    `calc((88dvh - ${FRAME_CHROME}px) * ${ratio.toFixed(4)})`,
     maxWidth ? `${Math.round(maxWidth)}px` : null,
   ].filter(Boolean)
 
@@ -230,10 +225,7 @@ export function PhotoLightbox({
     >
       <figure
         ref={figureRef}
-        className={cn(
-          'bg-surface border-overlay relative m-0 cursor-default rounded border px-2 pt-2 shadow-2xl will-change-transform',
-          !hasFooter && 'pb-2',
-        )}
+        className="bg-surface border-overlay relative m-0 cursor-default rounded border p-2 shadow-2xl will-change-transform"
         onClick={(event) => event.stopPropagation()}
       >
         <span
@@ -269,12 +261,6 @@ export function PhotoLightbox({
           )}
         </span>
 
-        {hasFooter && (
-          <figcaption className="flex h-11 items-center justify-between gap-4">
-            <span className="min-w-0 truncate">{caption}</span>
-            {actions}
-          </figcaption>
-        )}
         {decoration}
       </figure>
     </div>,

@@ -212,6 +212,26 @@
   }
 }
 
+@keyframes pop-in {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+
+/* The gallery link at the top right corner of an enlarged photo. A disc
+   with the frame's own edge, so it reads as a button rather than more frame;
+   the icon takes the postmark's rose on hover, and the disc pops in just
+   after the photo lands so the eye finds it */
+@utility photo-gallery-link {
+  @apply bg-surface border-overlay text-text hover:text-love dark:hover:text-rose focus-visible:outline-iris grid size-8 place-items-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
+  animation: pop-in 250ms var(--motion-ease) 300ms backwards;
+
+  @variant motion-reduce {
+    animation: none;
+  }
+}
+
 @utility musing {
   @apply flow-root;
 
