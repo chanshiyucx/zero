@@ -14,6 +14,10 @@
   --color-pine: light-dark(hsl(197deg 53% 34%), hsl(197deg, 48%, 47%));
   --color-foam: light-dark(hsl(189deg 30% 48%), hsl(189deg, 43%, 73%));
   --color-iris: light-dark(hsl(268deg 21% 57%), hsl(267deg, 57%, 78%));
+
+  /* The site's one accent: love on Dawn, where rose is too faint on cream,
+     and rose on Moon, where love is too loud. Use this, not love or rose */
+  --color-accent: light-dark(hsl(343deg 35% 55%), hsl(2deg, 66%, 75%));
 }
 
 @theme inline {

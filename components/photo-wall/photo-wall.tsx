@@ -253,7 +253,7 @@ function Postmark({
         } as CSSProperties
       }
       className={cn(
-        'text-love dark:text-rose pointer-events-none size-(--stamp) rounded-full border-[1.5px] border-current p-1',
+        'text-accent pointer-events-none size-(--stamp) rounded-full border-[1.5px] border-current p-1',
         className,
       )}
     >

@@ -2,7 +2,7 @@
   --tw-prose-body: var(--color-text);
   --tw-prose-headings: var(--color-text);
   --tw-prose-lead: var(--color-text);
-  --tw-prose-links: var(--color-rose);
+  --tw-prose-links: var(--color-accent);
   --tw-prose-bold: var(--color-text);
   --tw-prose-counters: var(--color-subtle);
   --tw-prose-bullets: var(--color-subtle);
@@ -12,7 +12,7 @@
   --tw-prose-kbd: var(--color-text);
   --tw-prose-kbd-shadows: var(--color-text);
   --tw-prose-captions: var(--color-text);
-  --tw-prose-code: var(--color-rose);
+  --tw-prose-code: var(--color-accent);
   --tw-prose-pre-code: var(--color-muted);
   --tw-prose-pre-bg: var(--color-surface);
   --tw-prose-th-borders: var(--color-overlay);
@@ -21,7 +21,7 @@
   --tw-prose-invert-body: var(--color-text);
   --tw-prose-invert-headings: var(--color-text);
   --tw-prose-invert-lead: var(--color-text);
-  --tw-prose-invert-links: var(--color-rose);
+  --tw-prose-invert-links: var(--color-accent);
   --tw-prose-invert-bold: var(--color-text);
   --tw-prose-invert-counters: var(--color-subtle);
   --tw-prose-invert-bullets: var(--color-subtle);
@@ -31,7 +31,7 @@
   --tw-prose-invert-kbd: var(--color-text);
   --tw-prose-invert-kbd-shadows: var(--color-text);
   --tw-prose-invert-captions: var(--color-text);
-  --tw-prose-invert-code: var(--color-rose);
+  --tw-prose-invert-code: var(--color-accent);
   --tw-prose-invert-pre-code: var(--color-muted);
   --tw-prose-invert-pre-bg: var(--color-surface);
   --tw-prose-invert-th-borders: var(--color-overlay);
@@ -221,10 +221,10 @@
 
 /* The gallery link at the top right corner of an enlarged photo. A disc
    with the frame's own edge, so it reads as a button rather than more frame;
-   the icon takes the postmark's rose on hover, and the disc pops in just
+   the icon takes the postmark's accent on hover, and the disc pops in just
    after the photo lands so the eye finds it */
 @utility photo-gallery-link {
-  @apply bg-surface border-overlay text-text hover:text-love dark:hover:text-rose focus-visible:outline-iris grid size-8 place-items-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
+  @apply bg-surface border-overlay text-text hover:text-accent focus-visible:outline-iris grid size-8 place-items-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2;
   animation: pop-in 250ms var(--motion-ease) 300ms backwards;
 
   @variant motion-reduce {

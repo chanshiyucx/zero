@@ -280,7 +280,7 @@ function LoadingBar({ loaded, total }: { loaded: number; total: number }) {
           : formatFileSize(loaded)}
       </span>
       <span
-        className="bg-love absolute bottom-0 left-0 h-0.5 transition-[width] duration-200"
+        className="bg-accent absolute bottom-0 left-0 h-0.5 transition-[width] duration-200"
         style={{ width: `${percent}%` }}
         aria-hidden="true"
       />

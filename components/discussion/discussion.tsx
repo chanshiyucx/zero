@@ -173,7 +173,7 @@ export function Discussion({ label, title }: DiscussionProps) {
           onClick={() => void handleLike()}
           className={cn(
             'appearance-none font-bold underline decoration-current/40 underline-offset-2',
-            !isLiked && 'hover:text-rose cursor-pointer',
+            !isLiked && 'hover:text-accent cursor-pointer',
           )}
         >
           {isLiked ? 'Liked' : 'Sure'}. {like > 0 ? `(${like})` : ''}
@@ -185,7 +185,7 @@ export function Discussion({ label, title }: DiscussionProps) {
         <button
           type="button"
           onClick={() => void handleDiscuss()}
-          className="hover:text-rose mx-0.5 cursor-pointer appearance-none font-bold underline decoration-current/40 underline-offset-2"
+          className="hover:text-accent mx-0.5 cursor-pointer appearance-none font-bold underline decoration-current/40 underline-offset-2"
         >
           discussion. {comments > 0 ? `(${comments})` : ''}
         </button>

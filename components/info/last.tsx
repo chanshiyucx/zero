@@ -32,7 +32,7 @@ function Header({ title, href, icon: Icon, newTab = false }: HeaderProps) {
       </div>
       {newTab ? (
         <a
-          className="link text-sm"
+          className="link hover:text-accent text-sm transition-colors"
           href={href}
           target="_blank"
           rel="noreferrer"
@@ -40,7 +40,10 @@ function Header({ title, href, icon: Icon, newTab = false }: HeaderProps) {
           View All
         </a>
       ) : (
-        <TransitionLink className="link text-sm" href={href}>
+        <TransitionLink
+          className="link hover:text-accent text-sm transition-colors"
+          href={href}
+        >
           View All
         </TransitionLink>
       )}
