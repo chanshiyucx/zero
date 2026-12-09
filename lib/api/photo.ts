@@ -82,6 +82,25 @@ const galleryUrl = env.GALLERY_URL
 const getGalleryPhotoUrl = (title: string) =>
   new URL(`photos/${encodeURIComponent(title)}`, galleryUrl).toString()
 
+/**
+ * The gallery page of a photo hosted next to the manifest, e.g.
+ * `https://cloud.shiyu.me/public/gallery/20261008-Malta/DSC09074.avif` →
+ * `/photos/DSC09074`; a photo's name in the manifest is its file name
+ */
+export const getGalleryUrlForImage = (src: string) => {
+  try {
+    const url = new URL(src)
+    if (url.host !== photoManifestUrl.host) return undefined
+    const name = url.pathname
+      .split('/')
+      .pop()
+      ?.replace(/\.[^.]+$/, '')
+    return name ? getGalleryPhotoUrl(decodeURIComponent(name)) : undefined
+  } catch {
+    return undefined
+  }
+}
+
 const resolveAssetUrl = (assetUrl: string) =>
   new URL(assetUrl, photoManifestUrl).toString()
 

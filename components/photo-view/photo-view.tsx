@@ -5,7 +5,7 @@ import { AlbumRegular } from '@mingcute/react/core-regular/album'
 import { CameraRegular } from '@mingcute/react/core-regular/camera'
 import { useEffect, useRef, useState } from 'react'
 import type { ImageProps } from '@/components/mdx/image'
-import { PhotoLightbox } from '@/components/photo-lightbox'
+import { GalleryLink, PhotoLightbox } from '@/components/photo-lightbox'
 import { Spinner } from '@/components/spinner'
 import { cn } from '@/lib/utils/style'
 
@@ -27,6 +27,7 @@ export function PhotoView({
   height,
   className,
   showCaption = true,
+  galleryUrl,
 }: ImageProps) {
   const [isReady, setIsReady] = useState(false)
   const [preview, setPreview] = useState<Preview | null>(null)
@@ -103,6 +104,7 @@ export function PhotoView({
           maxWidth={preview.maxWidth}
           origin={preview.origin}
           onClose={() => setPreview(null)}
+          decoration={galleryUrl && <GalleryLink href={galleryUrl} />}
         />
       )}
     </figure>

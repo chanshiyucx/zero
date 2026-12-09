@@ -1,9 +1,8 @@
 'use client'
 
 /* eslint-disable @next/next/no-img-element -- the gallery serves thumbnails already sized for the wall */
-import { CircleArrowOutUpRightRegular } from '@mingcute/react/core-regular/circle-arrow-out-up-right'
 import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { PhotoLightbox } from '@/components/photo-lightbox'
+import { GalleryLink, PhotoLightbox } from '@/components/photo-lightbox'
 import type { PhotoWall as PhotoWallData, WallStamp } from '@/lib/api/photo'
 import { cn } from '@/lib/utils/style'
 import { cardStyle, stampStyle, WALL_SLOTS } from './layout'
@@ -202,17 +201,7 @@ export function PhotoWall({
                 stamp={openPhoto.stamp}
                 className="bg-surface/70 absolute bottom-4 left-4 -rotate-10 [--size:64px] sm:bottom-5 sm:left-5 sm:[--size:80px]"
               />
-              {/* Sits over the frame's top right corner, a little in from it */}
-              <a
-                className="photo-gallery-link absolute -top-3 -right-3"
-                href={openPhoto.galleryUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="View in gallery"
-                title="View in gallery"
-              >
-                <CircleArrowOutUpRightRegular size={18} />
-              </a>
+              <GalleryLink href={openPhoto.galleryUrl} />
             </>
           }
         />
