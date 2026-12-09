@@ -38,7 +38,7 @@ const WIDE: Board = {
   ],
   stamps: [
     { x: 548, y: 366, size: 80, rotate: -8 },
-    { x: 18, y: 380, size: 64, rotate: 9 },
+    { x: 18, y: 336, size: 64, rotate: 9 },
     { x: 100, y: 390, size: 60, rotate: -12 },
   ],
 }

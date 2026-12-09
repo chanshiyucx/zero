@@ -115,7 +115,7 @@ export function PhotoWall({
   const openPhoto = open ? wallPhotos[open.index] : null
 
   return (
-    <div className="photo-wall border-overlay relative h-[430px] overflow-hidden rounded-xl border sm:h-[470px]">
+    <div className="photo-wall border-overlay relative h-[430px] overflow-hidden rounded-md border sm:h-[470px]">
       {stamps.map((stamp, index) => {
         const placement = stampStyle(index)
         if (!placement) return null
@@ -200,7 +200,7 @@ export function PhotoWall({
               {/* Stamped on the photo's corner, inside the frame, like a postcard */}
               <Postmark
                 stamp={openPhoto.stamp}
-                className="bg-surface/70 absolute bottom-4 left-4 size-(--size) -rotate-10 [--size:64px] sm:bottom-5 sm:left-5 sm:[--size:80px]"
+                className="bg-surface/70 absolute bottom-4 left-4 -rotate-10 [--size:64px] sm:bottom-5 sm:left-5 sm:[--size:80px]"
               />
               {/* Sits over the frame's top right corner, a little in from it */}
               <a
@@ -221,6 +221,27 @@ export function PhotoWall({
   )
 }
 
+/** Names this long or shorter fit a stamp at its slot's size */
+const SHORT_NAME = 6
+/** How far a long name may enlarge its stamp */
+const MAX_GROW = 1.2
+
+/** Sizes a postmark and its lettering to the length of the place name */
+const fitStamp = (city: string) => {
+  const length = city.length
+  const isLong = length > SHORT_NAME
+  // A long name gets a slightly bigger stamp, a twelfth for each letter past
+  // six, and tighter letter spacing, so its letters stay readable
+  const grow = Math.min(MAX_GROW, 1 + Math.max(0, length - SHORT_NAME) / 12)
+  const tracking = isLong ? 0.06 : 0.12
+  // The name keeps to about 64% of the stamp's width, inside where the dashed
+  // ring crosses the line above the middle; a monospace letter is 0.6em wide
+  const cityScale = Math.min(0.135, 0.64 / (0.6 + tracking) / length)
+  // The date stays a step below the name
+  const dateScale = Math.min(0.11, cityScale * 0.85)
+  return { grow, tracking, cityScale, dateScale }
+}
+
 function Postmark({
   stamp,
   style,
@@ -230,28 +251,36 @@ function Postmark({
   style?: CSSProperties
   className?: string
 }) {
-  // Long names set smaller so they stay inside the ring
-  const cityScale = Math.min(0.135, 0.8 / (stamp.city.length * 0.72))
+  const { grow, tracking, cityScale, dateScale } = fitStamp(stamp.city)
 
   return (
     <div
       aria-hidden="true"
-      style={style}
+      style={
+        {
+          ...style,
+          '--grow': grow,
+          '--stamp': `calc(var(--size) * ${grow.toFixed(3)})`,
+        } as CSSProperties
+      }
       className={cn(
-        'text-love dark:text-rose pointer-events-none rounded-full border-[1.5px] border-current p-1',
+        'text-love dark:text-rose pointer-events-none size-(--stamp) rounded-full border-[1.5px] border-current p-1',
         className,
       )}
     >
       <div className="flex size-full flex-col items-center justify-center rounded-full border border-dashed border-current font-mono leading-tight">
         <span
-          className="font-medium tracking-[0.12em]"
-          style={{ fontSize: `calc(var(--size) * ${cityScale.toFixed(3)})` }}
+          className="font-medium"
+          style={{
+            fontSize: `calc(var(--stamp) * ${cityScale.toFixed(3)})`,
+            letterSpacing: `${tracking}em`,
+          }}
         >
           {stamp.city}
         </span>
         <span
           className="tracking-[0.08em]"
-          style={{ fontSize: 'calc(var(--size) * 0.11)' }}
+          style={{ fontSize: `calc(var(--stamp) * ${dateScale.toFixed(3)})` }}
         >
           {stamp.date}
         </span>

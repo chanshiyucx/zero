@@ -200,9 +200,10 @@
   --size: var(--narrow-size);
   left: var(--narrow-left);
   top: var(--narrow-top);
-  width: var(--size);
-  height: var(--size);
   rotate: var(--narrow-rotate);
+  /* A stamp enlarged for a long name grows around its slot's centre */
+  translate: calc((1 - var(--grow, 1)) * var(--size) / 2)
+    calc((1 - var(--grow, 1)) * var(--size) / 2);
 
   @variant sm {
     --size: var(--wide-size);
