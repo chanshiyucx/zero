@@ -119,9 +119,14 @@ function Musing() {
       <Header title="Musing" href="/musing" icon={GhostRegular} />
       <article className="border-overlay border-b pb-12 last:border-b-0 last:pb-0">
         <header className="mb-3 flex flex-row items-center justify-between">
-          <h2 className="text-text truncate max-sm:whitespace-normal">
-            {musing.title}
-          </h2>
+          <h3 className="min-w-0">
+            <TransitionLink
+              href={`/musing#${musing.slug}`}
+              className="link link-hover text-text truncate max-sm:whitespace-normal"
+            >
+              {musing.title}
+            </TransitionLink>
+          </h3>
           <DateTime
             dateString={musing.date}
             className="text-subtle shrink-0 text-sm"

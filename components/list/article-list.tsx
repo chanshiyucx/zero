@@ -33,7 +33,12 @@ function ContentItem({
             {content.title}
           </ArticleTitleTransitionLink>
         ) : (
-          <h2 className="text-lg font-bold">{content.title}</h2>
+          // Anchored like a heading, so a single entry can be linked to
+          <h2 id={content.slug} className="text-lg font-bold">
+            <a className="link" href={`#${content.slug}`}>
+              {content.title}
+            </a>
+          </h2>
         )}
         <DateTime
           dateString={content.date}
