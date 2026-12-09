@@ -51,7 +51,7 @@
 
   body {
     @apply bg-base text-text mx-auto! flex min-h-screen max-w-2xl flex-col px-4 font-sans font-medium tabular-nums antialiased;
-    @apply selection:bg-overlay;
+    @apply selection:bg-muted/20;
   }
 
   h2,

@@ -5,10 +5,12 @@ import { Blur } from '@/components/blur'
 import { Footer } from '@/components/footer'
 import { Helper } from '@/components/helper'
 import { siteConfig } from '@/lib/constants/config'
+import { themeColors } from '@/lib/constants/theme'
 import { cn } from '@/lib/utils/style'
 import '@/styles/tailwindcss.css'
 import { ThemeProvider } from 'next-themes'
 import RouteViewTransitionProvider from './provider/route-view-transition-provider'
+import ThemeColorProvider from './provider/theme-color-provider'
 import VercelProvider from './provider/vercel-provider'
 
 const merriweather = Merriweather({
@@ -28,8 +30,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#232136' },
-    { media: '(prefers-color-scheme: light)', color: '#faf4ed' },
+    { media: '(prefers-color-scheme: dark)', color: themeColors.dark },
+    { media: '(prefers-color-scheme: light)', color: themeColors.light },
   ],
   colorScheme: 'dark light',
   width: 'device-width',
@@ -94,6 +96,7 @@ export default function RootLayout({
             <Helper />
             <Footer />
           </RouteViewTransitionProvider>
+          <ThemeColorProvider />
           <VercelProvider />
         </ThemeProvider>
       </body>
