@@ -1,5 +1,7 @@
 import { WaveHandRegular } from '@mingcute/react/core-regular/wave-hand'
 import { Logo } from '@/components/logo'
+import { TransitionLink } from '@/components/transition-link'
+import { env } from '@/env'
 import { WorldClock } from './world-clock'
 
 export function About() {
@@ -28,9 +30,28 @@ export function About() {
         noisy world.
       </p>
 
+      {/* The home page's way into each section, so the sections below need
+          no headings of their own */}
       <p>
-        <i>Seize the day, gather ye rosebuds while ye may. </i> Dreaming deeply,
-        coding endlessly, chasing light through photography.
+        <i>Seize the day, gather ye rosebuds while ye may. </i> Daydreams settle
+        into{' '}
+        <TransitionLink href="/musing" className="link">
+          musings
+        </TransitionLink>
+        , travels unfold as{' '}
+        <TransitionLink href="/journal" className="link">
+          journals
+        </TransitionLink>
+        , and fleeting light lingers in a{' '}
+        <a
+          href={env.GALLERY_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="link"
+        >
+          gallery
+        </a>
+        .
       </p>
     </div>
   )
