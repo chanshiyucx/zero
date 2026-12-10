@@ -14,5 +14,7 @@ export default defineConfig([
     'dist/**',
     '.content-collections/**',
     'next-env.d.ts',
+    // Claude Code's local settings and worktrees, each a full checkout
+    '.claude/**',
   ]),
 ])
