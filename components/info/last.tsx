@@ -85,10 +85,15 @@ async function Gallery() {
   return <PhotoWall photos={photos} stamps={stamps} />
 }
 
-/** No headings: the sentence that ends the introduction leads into each */
+/**
+ * No headings: the sentence that ends the introduction leads into each. The
+ * gallery sits a step further down than the page's usual gap: its edge meets
+ * the list's last line with none of the leading that pads text on both sides
+ * of the gap above, so this makes the two gaps look equal.
+ */
 export function Last() {
   return (
-    <div data-slide-auto data-slide-start="3" className="space-y-12">
+    <div data-slide-auto data-slide-start="3" className="space-y-14">
       <Latest />
       <Gallery />
     </div>
