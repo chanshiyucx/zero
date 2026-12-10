@@ -66,7 +66,7 @@ function JournalRow({ journal }: { journal: Content }) {
 
 /** The newest musing, then the latest journals, as one dated list */
 function Latest() {
-  const lastJournals = sortedJournals.slice(0, 5)
+  const lastJournals = sortedJournals.slice(0, 4)
 
   return (
     <ul className="space-y-2.5 max-md:space-y-4">
