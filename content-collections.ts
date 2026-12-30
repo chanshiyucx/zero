@@ -5,7 +5,7 @@ import GithubSlugger from 'github-slugger'
 import { z } from 'zod'
 import { getOptions, getToc } from './lib/mdx'
 
-const FILENAME_REGEX = /^(?<no>\d+)-(?<name>.+)\.md$/
+const FILENAME_REGEX = /^(?<no>\d+)(?: (?<title>.+)|-.+)\.md$/
 
 const getCollection = <T extends string>({
   name,
@@ -20,7 +20,7 @@ const getCollection = <T extends string>({
     include: '**/*.md',
     schema: z.object({
       type: z.literal(name).default(name),
-      title: z.string(),
+      title: z.string().optional(),
       date: z.string().transform((value) => {
         const isoValue = value.replace(' ', 'T')
         if (Number.isNaN(Date.parse(isoValue))) {
@@ -34,12 +34,14 @@ const getCollection = <T extends string>({
     }),
     transform: async (document, context) => {
       const options = getOptions(name)
-      const title = document.title
 
-      const match = FILENAME_REGEX.exec(document._meta.fileName)
-      if (!match?.groups) {
+      const { fileName } = document._meta
+      const match = FILENAME_REGEX.exec(fileName)
+      // Older hyphenated filenames store the display title in front matter.
+      const title = match?.groups?.title ?? document.title
+      if (!match?.groups || !title) {
         throw new Error(
-          `Invalid filename format: ${document._meta.fileName}. Expected format: <number>-<name>.md`,
+          `Invalid filename format: ${fileName}. Expected format: <number> <title>.md`,
         )
       }
       const { no } = match.groups
@@ -55,6 +57,7 @@ const getCollection = <T extends string>({
 
       return {
         ...document,
+        title,
         no,
         slug: documentSlug,
         url,
